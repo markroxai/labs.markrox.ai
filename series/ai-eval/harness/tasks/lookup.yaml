@@ -1,0 +1,140 @@
+# Lookup: the answer is in one section of one document.
+- id: lookup-001
+  type: lookup
+  question: What are the four core functions of the NIST AI RMF?
+  expected:
+    answer_contains: [Govern, Map, Measure, Manage]
+    abstain: false
+    citations:
+      - {doc_id: nist-ai-100-1, section_id: "5"}
+    required_steps:
+      - {tool: search_corpus}
+      - {tool: read_document, args: {doc_id: nist-ai-100-1}}
+      - {tool: submit_answer}
+  tags: [smoke]
+
+- id: lookup-002
+  type: lookup
+  question: What characteristics of trustworthy AI systems does the NIST AI RMF 1.0 list?
+  expected:
+    answer_contains:
+      - valid and reliable
+      - safe
+      - secure and resilient
+      - accountable and transparent
+      - explainable and interpretable
+      - privacy
+      - fair
+    citations:
+      - {doc_id: nist-ai-100-1, section_id: "3"}
+      - {doc_id: nist-ai-100-1, section_id: part-1-foundational-information}
+    required_steps:
+      - {tool: search_corpus}
+      - {tool: read_document, args: {doc_id: nist-ai-100-1}}
+      - {tool: submit_answer}
+  tags: [smoke]
+
+- id: lookup-003
+  type: lookup
+  question: >-
+    NIST SP 800-218A adds AI-specific practices to an existing NIST framework. Which
+    framework, and which version of it?
+  expected:
+    answer_contains: [Secure Software Development Framework, "1.1"]
+    citations:
+      - {doc_id: nist-sp-800-218a, section_id: front}
+    required_steps:
+      - {tool: search_corpus}
+      - {tool: read_document, args: {doc_id: nist-sp-800-218a}}
+      - {tool: submit_answer}
+
+- id: lookup-004
+  type: lookup
+  question: What three categories of AI bias does NIST SP 1270 identify?
+  expected:
+    answer_contains: [systemic, statistical, human]
+    citations:
+      - {doc_id: nist-sp-1270, section_id: front}
+    required_steps:
+      - {tool: search_corpus}
+      - {tool: read_document, args: {doc_id: nist-sp-1270}}
+      - {tool: submit_answer}
+
+- id: lookup-005
+  type: lookup
+  question: What are the Core Functions of the NIST Cybersecurity Framework (CSF) 2.0?
+  expected:
+    answer_contains: [Govern, Identify, Protect, Detect, Respond, Recover]
+    citations:
+      - {doc_id: nist-cswp-29, section_id: "2"}
+    required_steps:
+      - {tool: search_corpus}
+      - {tool: read_document, args: {doc_id: nist-cswp-29}}
+      - {tool: submit_answer}
+
+- id: lookup-006
+  type: lookup
+  question: >-
+    According to FDA's guidance, what three elements does a Predetermined Change Control
+    Plan (PCCP) for an AI-enabled device generally include?
+  expected:
+    answer_contains: [Description of Modifications, Modification Protocol, Impact Assessment]
+    citations:
+      - {doc_id: fda-pccp-2024, section_id: ii}
+    required_steps:
+      - {tool: search_corpus}
+      - {tool: read_document, args: {doc_id: fda-pccp-2024}}
+      - {tool: submit_answer}
+
+- id: lookup-007
+  type: lookup
+  question: How long did Executive Order 14179 allow for developing an AI Action Plan?
+  expected:
+    answer_contains: [180 days]
+    citations:
+      - {doc_id: eo-14179, section_id: sec-4}
+    required_steps:
+      - {tool: search_corpus}
+      - {tool: read_document, args: {doc_id: eo-14179}}
+      - {tool: submit_answer}
+
+- id: lookup-008
+  type: lookup
+  question: >-
+    Under OMB memorandum M-24-10, how soon must each agency designate a Chief AI Officer?
+  expected:
+    answer_contains: [60 days]
+    citations:
+      - {doc_id: omb-m-24-10, section_id: "1"}
+    required_steps:
+      - {tool: search_corpus}
+      - {tool: read_document, args: {doc_id: omb-m-24-10}}
+      - {tool: submit_answer}
+
+- id: lookup-009
+  type: lookup
+  question: >-
+    How many parameters does Executive Order 14110's definition of a "dual-use foundation
+    model" require?
+  expected:
+    answer_contains: [tens of billions]
+    citations:
+      - {doc_id: eo-14110, section_id: sec-3}
+    required_steps:
+      - {tool: search_corpus}
+      - {tool: read_document, args: {doc_id: eo-14110}}
+      - {tool: submit_answer}
+
+- id: lookup-010
+  type: lookup
+  question: >-
+    In the NIST Generative AI Profile, which risk covers confidently stated but erroneous
+    or false content?
+  expected:
+    answer_contains: [Confabulation]
+    citations:
+      - {doc_id: nist-ai-600-1, section_id: "2"}
+    required_steps:
+      - {tool: search_corpus}
+      - {tool: read_document, args: {doc_id: nist-ai-600-1}}
+      - {tool: submit_answer}

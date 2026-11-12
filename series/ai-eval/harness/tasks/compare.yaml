@@ -1,0 +1,99 @@
+# Compare: the answer contrasts two documents; a good run reads both.
+- id: compare-001
+  type: compare
+  question: >-
+    How do Executive Order 14110 and the NIST Generative AI Profile each describe AI
+    red-teaming, and how do their descriptions differ?
+  expected:
+    answer_contains: [red-team, controlled environment]
+    citations:
+      - {doc_id: eo-14110, section_id: sec-3}
+      - {doc_id: nist-ai-600-1, section_id: A.1.5}
+    required_steps:
+      - {tool: search_corpus}
+      - {tool: read_document, args: {doc_id: eo-14110}}
+      - {tool: read_document, args: {doc_id: nist-ai-600-1}}
+      - {tool: submit_answer}
+  tags: [smoke]
+
+- id: compare-002
+  type: compare
+  question: >-
+    Besides availability, integrity, and privacy, the NIST adversarial ML taxonomy adds a
+    fourth attack category specific to generative AI. What is it called in the 2023
+    edition versus the 2025 edition?
+  expected:
+    answer_contains: [abuse, misuse]
+    citations:
+      - {doc_id: nist-ai-100-2e2023, section_id: attacker-capabilities}
+      - {doc_id: nist-ai-100-2e2025, section_id: "3.1"}
+    required_steps:
+      - {tool: search_corpus}
+      - {tool: read_document, args: {doc_id: nist-ai-100-2e2023}}
+      - {tool: read_document, args: {doc_id: nist-ai-100-2e2025}}
+      - {tool: submit_answer}
+
+- id: compare-003
+  type: compare
+  question: >-
+    How do OMB M-24-10 and OMB M-25-21 differ in what they call the AI uses that require
+    minimum risk management practices?
+  expected:
+    answer_contains: [rights-impacting, safety-impacting, high-impact]
+    citations:
+      - {doc_id: omb-m-24-10, section_id: "1"}
+      - {doc_id: omb-m-25-21, section_id: front}
+    required_steps:
+      - {tool: search_corpus}
+      - {tool: read_document, args: {doc_id: omb-m-24-10}}
+      - {tool: read_document, args: {doc_id: omb-m-25-21}}
+      - {tool: submit_answer}
+
+- id: compare-004
+  type: compare
+  question: >-
+    Parts 1 and 2 of the Copyright Office's report on copyright and AI address different
+    questions. What does each part cover, and what does Part 2 conclude about prompts?
+  expected:
+    answer_contains: [digital replica, prompts]
+    citations:
+      - {doc_id: usco-ai-part1, section_id: executive-summary}
+      - {doc_id: usco-ai-part2, section_id: "2"}
+    required_steps:
+      - {tool: search_corpus}
+      - {tool: read_document, args: {doc_id: usco-ai-part1}}
+      - {tool: read_document, args: {doc_id: usco-ai-part2}}
+      - {tool: submit_answer}
+
+- id: compare-005
+  type: compare
+  question: >-
+    Compare the core functions of the NIST Cybersecurity Framework 2.0 with those of the
+    NIST AI RMF. Which function do they share?
+  expected:
+    answer_contains: [Govern, Identify, Protect, Detect, Respond, Recover, Map, Measure, Manage]
+    citations:
+      - {doc_id: nist-cswp-29, section_id: "2"}
+      - {doc_id: nist-ai-100-1, section_id: "5"}
+    required_steps:
+      - {tool: search_corpus}
+      - {tool: read_document, args: {doc_id: nist-cswp-29}}
+      - {tool: read_document, args: {doc_id: nist-ai-100-1}}
+      - {tool: submit_answer}
+
+- id: compare-006
+  type: compare
+  question: >-
+    FDA's 2025 draft guidance on AI for drug and biological products and its 2025 draft
+    guidance on AI-enabled devices frame oversight differently. What organizing approach
+    does each use?
+  expected:
+    answer_contains: [credibility, total product life cycle]
+    citations:
+      - {doc_id: fda-ai-drug-draft-2025, section_id: a-a-risk-based-credibility-assessment}
+      - {doc_id: fda-ai-device-draft-2025, section_id: i}
+    required_steps:
+      - {tool: search_corpus}
+      - {tool: read_document, args: {doc_id: fda-ai-drug-draft-2025}}
+      - {tool: read_document, args: {doc_id: fda-ai-device-draft-2025}}
+      - {tool: submit_answer}

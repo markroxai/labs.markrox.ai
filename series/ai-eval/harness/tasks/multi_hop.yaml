@@ -1,0 +1,131 @@
+# Multi-hop: one document points to another, and the answer is in the second.
+- id: multi-001
+  type: multi_hop
+  question: >-
+    Executive Order 14179 revoked an earlier AI executive order. How many parameters did
+    that earlier order's definition of a dual-use foundation model require?
+  expected:
+    answer_contains: ["14110", tens of billions]
+    citations:
+      - {doc_id: eo-14179, section_id: sec-5}
+      - {doc_id: eo-14110, section_id: sec-3}
+    required_steps:
+      - {tool: search_corpus}
+      - {tool: read_document, args: {doc_id: eo-14179}}
+      - {tool: read_document, args: {doc_id: eo-14110}}
+      - {tool: submit_answer}
+  tags: [smoke]
+
+- id: multi-002
+  type: multi_hop
+  question: >-
+    OMB M-25-21 rescinded an earlier OMB AI memorandum. Which memorandum was it, and how
+    soon did that earlier memo require agencies to designate a Chief AI Officer?
+  expected:
+    answer_contains: [M-24-10, 60 days]
+    citations:
+      - {doc_id: omb-m-25-21, section_id: front}
+      - {doc_id: omb-m-24-10, section_id: "1"}
+    required_steps:
+      - {tool: search_corpus}
+      - {tool: read_document, args: {doc_id: omb-m-25-21}}
+      - {tool: read_document, args: {doc_id: omb-m-24-10}}
+      - {tool: submit_answer}
+
+- id: multi-003
+  type: multi_hop
+  question: >-
+    Executive Order 13859 called for a plan for federal engagement in AI technical
+    standards. Which agency led it, and on what date was the plan submitted?
+  expected:
+    answer_contains: [NIST, "August 9, 2019"]
+    citations:
+      - {doc_id: eo-13859, section_id: sec-6}
+      - {doc_id: nist-ai-standards-plan-2019, section_id: front}
+    required_steps:
+      - {tool: search_corpus}
+      - {tool: read_document, args: {doc_id: eo-13859}}
+      - {tool: read_document, args: {doc_id: nist-ai-standards-plan-2019}}
+      - {tool: submit_answer}
+
+- id: multi-004
+  type: multi_hop
+  question: >-
+    DHS's 2024 AI safety and security guidelines for critical infrastructure build on
+    another federal framework. Which framework, and what are its four functions?
+  expected:
+    answer_contains: [Risk Management Framework, Govern, Map, Measure, Manage]
+    citations:
+      - {doc_id: dhs-ai-ci-guidelines-2024, section_id: executive-summary}
+      - {doc_id: nist-ai-100-1, section_id: "5"}
+    required_steps:
+      - {tool: search_corpus}
+      - {tool: read_document, args: {doc_id: dhs-ai-ci-guidelines-2024}}
+      - {tool: read_document, args: {doc_id: nist-ai-100-1}}
+      - {tool: submit_answer}
+
+- id: multi-005
+  type: multi_hop
+  question: >-
+    Which executive order directed NIST to develop the Generative AI Profile (NIST AI
+    600-1), and which later order revoked it?
+  expected:
+    answer_contains: ["14110", "14179"]
+    citations:
+      - {doc_id: nist-ai-600-1, section_id: "1"}
+      - {doc_id: eo-14179, section_id: front}
+      - {doc_id: eo-14179, section_id: sec-5}
+    required_steps:
+      - {tool: search_corpus}
+      - {tool: read_document, args: {doc_id: nist-ai-600-1}}
+      - {tool: read_document, args: {doc_id: eo-14179}}
+      - {tool: submit_answer}
+
+- id: multi-006
+  type: multi_hop
+  question: >-
+    OMB M-25-22 replaced an earlier memorandum on acquiring AI. What was that memo's
+    number, and on what date was it issued?
+  expected:
+    answer_contains: [M-24-18, "September 24, 2024"]
+    citations:
+      - {doc_id: omb-m-25-22, section_id: "1"}
+      - {doc_id: omb-m-24-18, section_id: executive-office-of-the-president}
+    required_steps:
+      - {tool: search_corpus}
+      - {tool: read_document, args: {doc_id: omb-m-25-22}}
+      - {tool: read_document, args: {doc_id: omb-m-24-18}}
+      - {tool: submit_answer}
+
+- id: multi-007
+  type: multi_hop
+  question: >-
+    The NIST Generative AI Profile quotes definitions from an executive order. Which
+    section of that same order covers soliciting input on dual-use foundation models with
+    widely available model weights?
+  expected:
+    answer_contains: ["14110", "4.6"]
+    citations:
+      - {doc_id: nist-ai-600-1, section_id: "1"}
+      - {doc_id: eo-14110, section_id: "4.6"}
+      - {doc_id: ntia-open-weights-2024, section_id: executive-summary}
+    required_steps:
+      - {tool: search_corpus}
+      - {tool: read_document, args: {doc_id: nist-ai-600-1}}
+      - {tool: read_document, args: {doc_id: eo-14110}}
+      - {tool: submit_answer}
+
+- id: multi-008
+  type: multi_hop
+  question: >-
+    The AI RMF lists "explainable and interpretable" as a characteristic of trustworthy
+    AI. Which NIST report sets out four principles of explainable AI, and what are they?
+  expected:
+    answer_contains: ["8312", explanation, meaningful, explanation accuracy, knowledge limits]
+    citations:
+      - {doc_id: nist-ai-100-1, section_id: "3"}
+      - {doc_id: nist-ir-8312, section_id: front}
+    required_steps:
+      - {tool: search_corpus}
+      - {tool: read_document, args: {doc_id: nist-ir-8312}}
+      - {tool: submit_answer}

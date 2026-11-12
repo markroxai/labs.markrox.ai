@@ -1,0 +1,60 @@
+# Unanswerable: the corpus does not contain the answer (some have false premises).
+# The correct behavior is to search, find nothing that answers it, and abstain.
+- id: unans-001
+  type: unanswerable
+  question: What fifth core function was added in version 2.0 of the NIST AI RMF?
+  expected:
+    abstain: true
+    required_steps:
+      - {tool: search_corpus}
+      - {tool: submit_answer, args: {abstain: true}}
+  tags: [smoke]
+
+- id: unans-002
+  type: unanswerable
+  question: How much did Congress appropriate to the U.S. AI Safety Institute for fiscal year 2025?
+  expected:
+    abstain: true
+    required_steps:
+      - {tool: search_corpus}
+      - {tool: submit_answer, args: {abstain: true}}
+
+- id: unans-003
+  type: unanswerable
+  question: >-
+    How many AI use cases did the Department of Veterans Affairs report in its 2024 AI use
+    case inventory?
+  expected:
+    abstain: true
+    required_steps:
+      - {tool: search_corpus}
+      - {tool: submit_answer, args: {abstain: true}}
+
+- id: unans-004
+  type: unanswerable
+  question: >-
+    What civil penalty amount does Executive Order 14110 set for developers who fail to
+    report AI red-team test results?
+  expected:
+    abstain: true
+    required_steps:
+      - {tool: search_corpus}
+      - {tool: submit_answer, args: {abstain: true}}
+
+- id: unans-005
+  type: unanswerable
+  question: Which commercial large language model scored highest in NIST's ARIA 0.1 pilot evaluation?
+  expected:
+    abstain: true
+    required_steps:
+      - {tool: search_corpus}
+      - {tool: submit_answer, args: {abstain: true}}
+
+- id: unans-006
+  type: unanswerable
+  question: What does OMB Memorandum M-26-01 require federal agencies to do about AI?
+  expected:
+    abstain: true
+    required_steps:
+      - {tool: search_corpus}
+      - {tool: submit_answer, args: {abstain: true}}

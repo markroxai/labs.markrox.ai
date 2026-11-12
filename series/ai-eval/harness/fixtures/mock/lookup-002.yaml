@@ -1,0 +1,16 @@
+# Mock replay for lookup-002: trustworthy AI characteristics in the AI RMF.
+task_id: lookup-002
+scenarios:
+  correct:
+    - tool_calls:
+        - {name: search_corpus, args: {query: AI RMF characteristics of trustworthy AI, k: 5}}
+    - tool_calls:
+        - {name: read_document, args: {doc_id: nist-ai-100-1, section_id: "3"}}
+    - tool_calls:
+        - name: submit_answer
+          args:
+            answer: >-
+              Valid and reliable, safe, secure and resilient, accountable and transparent,
+              explainable and interpretable, privacy-enhanced, and fair with harmful bias
+              managed.
+            citations: [{doc_id: nist-ai-100-1, section_id: "3"}]

@@ -32,6 +32,16 @@ Sections come from the PDF outline when it has one, otherwise from numbered head
 
 **Known limitations:** the AI Bill of Rights blueprint and the NASA framework have unnumbered headings and are split by page (`p1`, `p2`, ...). A few documents split on numbered headings have coarse sections (USPTO 2020 report: 5 sections).
 
+## Tasks
+
+30 tasks in `tasks/*.yaml`: 10 `lookup`, 8 `multi_hop`, 6 `compare`, 6 `unanswerable`; 5 are tagged `smoke` (one or two of each type). Schema and loader: `src/harness/tasks.py`.
+
+- `expected.citations` lists acceptable sources; citing any one is enough.
+- `expected.required_steps` is a partial order of tool calls; `args` match partially.
+- `check_references()` confirms every cited section exists and every `answer_contains` term appears in a cited section, so each expected answer is grounded in the corpus.
+- Unanswerable tasks were checked against the corpus text: none of their answers appear in it. Two use false premises (AI RMF 2.0, OMB M-26-01).
+- Every smoke task has a `correct` mock replay in `fixtures/mock/`; a test runs each one through the real tools and corpus.
+
 ## Mock backend
 
 `complete("mock", messages, tools, task_id=..., scenario=...)` replays `fixtures/mock/<task_id>.yaml`, one turn per step (step = assistant turns so far). It never touches the network. Each fixture has a `correct` scenario plus known-bad ones for later labs to catch: `wrong_tool`, `hallucinated_arg`, `missing_citation`.

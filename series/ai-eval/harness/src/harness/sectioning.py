@@ -146,10 +146,11 @@ TEXT_HEADING = re.compile(
     r"(?m)^(?:Sec(?:tion)?\.?\s*(?P<sec>\d+)\s*\.|(?P<num>\d+(?:\.\d+)*)\.?)"
     r"\s+(?P<title>[A-Z][^\n]{1,250})$"
 )
-# URLs and legal citations mark footnotes; dot leaders or a trailing page number mark ToC lines
-NOT_A_HEADING = re.compile(
-    r"https?://|U\.S\.C\.|et seq|^(See|Id|Ibid)\b|(\.\s*){3,}\d*$|\s\d{1,3}$"
-)
+# URLs and legal citations mark footnotes; dot leaders or a trailing page number mark ToC
+# lines. The ToC check skips "Sec." headings: orders have no ToC, and an inline heading's
+# line can end in a number ("Sec. 4. ... (a) Within 180").
+FOOTNOTE = re.compile(r"https?://|U\.S\.C\.|et seq|^(See|Id|Ibid)\b")
+TOC_LINE = re.compile(r"(\.\s*){3,}\d*$|\s\d{1,3}$")
 
 
 def _follows(prev: tuple[int, ...], num: tuple[int, ...]) -> bool:
@@ -170,7 +171,8 @@ def headings_from_text(text: str) -> list[Heading]:
         number = match.group("sec") or match.group("num")
         num = tuple(int(part) for part in number.split("."))
         rest = match.group("title").strip()
-        if NOT_A_HEADING.search(rest) or not _follows(prev, num):
+        is_toc = not match.group("sec") and TOC_LINE.search(rest)
+        if FOOTNOTE.search(rest) or is_toc or not _follows(prev, num):
             continue
         first_sentence = re.split(r"(?<=[a-z)])\.\s|\.\s+(?=\()", rest, maxsplit=1)[0].rstrip(".")
         if len(first_sentence.split()) > 14:

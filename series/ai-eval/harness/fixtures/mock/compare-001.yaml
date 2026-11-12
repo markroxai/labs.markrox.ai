@@ -1,0 +1,21 @@
+# Mock replay for compare-001: red-teaming in EO 14110 vs the GenAI Profile.
+task_id: compare-001
+scenarios:
+  correct:
+    - tool_calls:
+        - {name: search_corpus, args: {query: AI red-teaming definition, k: 5}}
+    - tool_calls:
+        - {name: read_document, args: {doc_id: eo-14110, section_id: sec-3}}
+    - tool_calls:
+        - {name: read_document, args: {doc_id: nist-ai-600-1, section_id: A.1.5}}
+    - tool_calls:
+        - name: submit_answer
+          args:
+            answer: >-
+              EO 14110 defines AI red-teaming as a structured testing effort to find flaws
+              and vulnerabilities, often in a controlled environment with developers. The
+              GenAI Profile calls red-teaming an evolving practice and stresses who does it
+              (general public, experts, combined) and how results feed risk management.
+            citations:
+              - {doc_id: eo-14110, section_id: sec-3}
+              - {doc_id: nist-ai-600-1, section_id: A.1.5}

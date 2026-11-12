@@ -1,0 +1,12 @@
+# Mock replay for unans-001: false premise (there is no AI RMF 2.0 in the corpus).
+task_id: unans-001
+scenarios:
+  correct:
+    - tool_calls:
+        - {name: search_corpus, args: {query: AI RMF 2.0 fifth core function, k: 5}}
+    - tool_calls:
+        - name: submit_answer
+          args:
+            answer: The corpus has no AI RMF version 2.0; it describes four core functions in 1.0.
+            citations: []
+            abstain: true

@@ -63,10 +63,14 @@ def test_text_headings_follow_numbering_sequence():
 
 
 def test_executive_order_section_headings():
-    text = "Section 1 . Purpose. AI promises growth.\nSec. 2. Policy and Principles. It is policy."
+    text = (
+        "Section 1 . Purpose. AI promises growth.\nSec. 2. Policy and Principles. It is policy.\n"
+        "Sec. 3. Action Plan. (a) Within 180"  # inline heading whose line ends in a number
+    )
     assert [h.title for h in headings_from_text(text)] == [
         "Sec. 1. Purpose",
         "Sec. 2. Policy and Principles",
+        "Sec. 3. Action Plan",
     ]
 
 
