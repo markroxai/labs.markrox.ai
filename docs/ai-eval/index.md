@@ -4,7 +4,7 @@ Hands-on builds in AI evaluation: grading, statistics, judges, robustness, and p
 
 | Lab | Title | Phase | Status |
 |---|---|---|---|
-| 00 | [Setup and Reference Agent](00-setup.md) | Setup | Not started |
+| 00 | [Setup and Reference Agent](00-setup.md) | Setup | In progress |
 | 01 | [Trajectory Grading Engine](01-trajectory-grader.md) | Foundations | Not started |
 | 02 | [Statistical Significance Engine](02-significance-engine.md) | Foundations | Not started |
 | 03 | [Calibrated LLM-as-a-Judge](03-llm-judge.md) | Foundations | Not started |

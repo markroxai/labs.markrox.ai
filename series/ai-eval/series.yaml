@@ -23,6 +23,34 @@ labs:
     phase: 0
     orig: null
     depends: []
+    status: In progress
+    code_path: series/ai-eval/harness
+    details: |
+      ## Current progress
+
+      The shared harness includes 41 documents, 30 tasks and an offline mock
+      agent that records JSONL traces. The five smoke tasks have mock fixtures.
+      A submitted answer is not a graded result.
+
+      ## Try it
+
+      From the repository root, with [uv](https://docs.astral.sh/uv/) installed:
+
+      ```bash
+      cd series/ai-eval/harness
+      uv sync
+      uv run pytest
+      uv run harness check
+      uv run harness run --model mock --tasks smoke
+      ls traces/
+      uv run harness show traces/<filename>.jsonl
+      ```
+
+      Replace `<filename>` with a trace listed by `ls`. Mock fixtures currently
+      cover only the five smoke tasks, not the entire suite. The CLI runs
+      predefined tasks; it is not an interactive chat interface. Real-model
+      runs have not been verified and conversation handling needs correction.
+      Demo and write-up are still pending.
     core:
       - "Repo, issues, labs.markrox.ai, and #dsi-ai-labs (done)"
       - Model registry (models.yaml) with mock, local, and hosted entries behind one client
@@ -40,6 +68,19 @@ labs:
     phase: 1
     orig: 1
     depends: [0]
+    status: Not started
+    details: |
+      ## Goal
+
+      Compare an agent's recorded tool calls with the expected task steps and
+      report where its trajectory diverges. Lab 00 provides task expectations,
+      traces and scripted failure scenarios as starting points.
+
+      ## Current progress
+
+      The grader has not been implemented. Lab 00 records submissions but does
+      not grade their correctness; its expected steps are a starting point, not
+      a finished DAG grader. There are no Lab 01 results or runnable commands yet.
     core:
       - Define a deterministic DAG of expected tool calls for the task suite
       - Score each step; fail on hallucinated API params or skipped checks

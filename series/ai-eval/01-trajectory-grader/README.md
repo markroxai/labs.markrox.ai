@@ -4,7 +4,7 @@
 
 ## Goal
 
-_One sentence: what this lab proves or measures._
+Compare an agent's recorded tool calls against expected task steps and report where the trajectory diverges.
 
 ## Core scope (timebox: ~6-8 hours)
 
@@ -18,13 +18,11 @@ _One sentence: what this lab proves or measures._
 
 ## Run it
 
-```bash
-# TODO
-```
+The grader is not implemented yet. Lab 00 provides task expectations, mock failure scenarios, and traces to use as starting points; see the [harness README](../harness/README.md).
 
 ## Findings
 
-_What surprised you? One chart or table that tells the story._
+No results yet. A submitted Lab 00 answer is not a graded result.
 
 ## Deliverables
 

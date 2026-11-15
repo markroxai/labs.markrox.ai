@@ -184,10 +184,13 @@ def site_series_index(series):
 
 def site_lab_page(series, lab):
     path = f"series/{series['slug']}/{lab_id(lab)}"
+    code_path = lab.get("code_path", path)
+    status = f" · **Status:** {lab['status']}" if lab.get("status") else ""
+    details = f"\n{lab['details'].strip()}\n" if lab.get("details") else ""
     return f"""# {lab_label(lab)}
 
-**Series:** [{series['title']}](index.md) · **Phase:** {phase_name(series, lab)} · **Depends on:** {deps(lab)}
-
+**Series:** [{series['title']}](index.md) · **Phase:** {phase_name(series, lab)} · **Depends on:** {deps(lab)}{status}
+{details}
 ## Core scope
 
 {checklist(lab['core'])}
@@ -198,7 +201,7 @@ def site_lab_page(series, lab):
 
 ## Links
 
-- Code: [`{path}`]({SITE['repo']}/tree/main/{path})
+- Code: [`{code_path}`]({SITE['repo']}/tree/main/{code_path})
 - Demo: {lab.get('demo') or '_coming soon_'}
 - Write-up: {lab.get('post') or f'_coming soon on [markrox.ai]({SITE["blog"]})_'}
 """

@@ -1,0 +1,144 @@
+# System One calls (local Ollama running nimble:latest)
+
+### Variant 1: Dynamic Schema Mapping (Extract Stage)
+POST http://localhost:11434/v1/systemone
+Content-Type: application/json
+
+{
+  "model": "nimble",
+  "state": {
+    "source_system": "vendor_shopify_v2",
+    "column_header": "cust_primary_mail",
+    "sample_values": ["alex.rivera@example.com", "j.doe@company.org", "null"]
+  },
+  "questions": {
+    "target_column": {
+      "type": "choice",
+      "instructions": "Which canonical warehouse column does this source field map to?",
+      "criteria": {
+        "user_email": "Primary email address for an individual or account",
+        "billing_phone": "Telephone or mobile contact number",
+        "shipping_postal_code": "ZIP or postal code for delivery",
+        "account_id": "Unique alphanumeric customer or user identifier",
+        "unmapped": "Does not match any known canonical field"
+      }
+    },
+    "contains_pii": {
+      "type": "noul",
+      "instructions": "Does this field contain Personally Identifiable Information requiring encryption at rest?"
+    },
+    "mapping_reliability": {
+      "type": "score",
+      "instructions": "How unambiguous is this column mapping based on header and sample values?",
+      "criteria": ["Ambiguous", "Likely", "Exact"]
+    }
+  }
+}
+
+### Variant 2: Semantic Normalization & Enrichment (Transform Stage)
+POST http://localhost:11434/v1/systemone
+Content-Type: application/json
+
+{
+  "model": "nimble",
+  "state": {
+    "raw_merchant": "AMZN MKTP US*2K98114 SEATTLE WA",
+    "amount": 142.50,
+    "memo": "USB-C docking stations for new engineering hires"
+  },
+  "questions": {
+    "expense_category": {
+      "type": "choice",
+      "instructions": "Assign the standard general ledger category for this transaction.",
+      "criteria": {
+        "it_hardware": "Computers, monitors, cables, docks, and physical peripherals",
+        "cloud_saas": "Software subscriptions, hosting, and API usage",
+        "travel_meals": "Flights, hotels, transit, and dining",
+        "office_supplies": "Paper, pens, furniture, and breakroom items",
+        "other": "Uncategorized or mixed expenses"
+      }
+    },
+    "is_tax_deductible": {
+      "type": "noul",
+      "instructions": "Is this a standard business operating expense?"
+    },
+    "is_recurring_vendor": {
+      "type": "noul",
+      "instructions": "Does this appear to be a subscription or recurring billing charge?"
+    }
+  }
+}
+
+### Variant 3: Data Quality Gate & Dead-Letter Queue Routing (Load Stage)
+POST http://localhost:11434/v1/systemone
+Content-Type: application/json
+
+{
+  "model": "nimble",
+  "state": {
+    "record_id": "ord_99481",
+    "customer_name": "TEST USER DO NOT SHIP",
+    "shipping_address": "123 Fake St, Nowhere, XX 00000",
+    "order_total": 0.00,
+    "notes": "QA integration test run #44"
+  },
+  "questions": {
+    "pipeline_action": {
+      "type": "choice",
+      "instructions": "How should the loader handle this record?",
+      "criteria": {
+        "load_prod": "Valid production record ready for warehouse insertion",
+        "route_dlq": "Corrupt, malformed, or incomplete record requiring manual review",
+        "drop_test_data": "Synthetic, QA, or dummy test record that should be discarded"
+      }
+    },
+    "schema_anomaly_detected": {
+      "type": "noul",
+      "instructions": "Are any field values placeholder text, contradictory, or structurally invalid?"
+    },
+    "data_cleanliness": {
+      "type": "score",
+      "instructions": "Rate the overall integrity and completeness of this record.",
+      "criteria": ["Corrupt", "Degraded", "Clean"]
+    }
+  }
+}
+
+### Refund request, e.g. in chat with the system
+POST http://localhost:11434/v1/systemone
+Content-Type: application/json
+
+{
+  "model": "nimble",
+  "state": "Hey, your app charged my card twice and I want a refund right now or I'm deleting my account!",
+  "questions": {
+    "sentiment": {
+      "type": "choice",
+      "instructions": "What is the customer's current tone?",
+      "criteria": {
+        "neutral": "Calm or matter-of-fact tone",
+        "frustrated": "Annoyed or impatient tone",
+        "hostile": "Angry, threatening, or abusive tone"
+      }
+    },
+    "action_required": {
+      "type": "choice",
+      "instructions": "Which action does the customer need?",
+      "criteria": {
+        "refund": "Money returned for a duplicate or unwanted charge",
+        "password_reset": "Help logging into their account",
+        "bug_report": "Reporting a broken feature or error",
+        "none": "No action needed"
+      }
+    },
+    "escalate_to_human": {
+      "type": "noul",
+      "instructions": "Does this message require immediate escalation to a human agent?"
+    },
+    "urgency": {
+      "type": "score",
+      "instructions": "How urgent is this support ticket?",
+      "criteria": ["Low", "Medium", "High"]
+    }
+  }
+}
