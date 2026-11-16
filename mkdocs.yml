@@ -48,4 +48,10 @@ nav:
       - "Lab 13: Cost-Quality Pareto Dashboard": ai-eval/13-pareto-dashboard.md
       - "Lab 14: Automated DPO Flywheel": ai-eval/14-dpo-flywheel.md
       - "Lab 15: Public Eval Methodology Teardown": ai-eval/15-methodology-teardown.md
+  - "System One":
+      - system-one/index.md
+      - "Lab 00: ETL Schema Mapper": system-one/00-etl.md
+      - "Lab 01: Small-System Workflow Orchestrator": system-one/01-workflow-orchestrator.md
+      - "Lab 02: Robot Action Gatekeeper (Simulator)": system-one/02-robot-action-gate.md
+      - "Lab 03: Decision Model Bake-off": system-one/03-decision-model-bakeoff.md
 # END GENERATED NAV

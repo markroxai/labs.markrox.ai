@@ -1,0 +1,64 @@
+# Series definition: System One
+title: System One
+short: System One
+status: planned
+summary: >-
+  Explore Nimble and other Jev-compatible System One decision models in ETL,
+  code-owned workflows, simulation, and measured evaluation.
+
+phases:
+  0: ETL and Data Quality
+  1: Workflow Orchestration
+  2: Simulated Robotics
+  3: Model Evaluation
+
+labs:
+  - lab: 0
+    slug: etl
+    title: ETL Schema Mapper
+    phase: 0
+    depends: []
+    code_path: series/system-one/xx-etl/mapper-demo.py
+    core:
+      - Classify source fields against canonical warehouse columns
+      - Detect PII and assess mapping reliability
+      - Gate uncertain mappings for human review
+    stretch:
+      - Extend the mapper to semantic normalization and data-quality routing
+
+  - lab: 1
+    slug: workflow-orchestrator
+    title: Small-System Workflow Orchestrator
+    phase: 1
+    depends: [0]
+    core:
+      - Build a code-owned state machine that combines several typed model decisions
+      - Route events to deterministic handlers, retries, or human review
+      - Record decisions and transitions so a workflow run can be replayed
+    stretch:
+      - Compare a decomposed workflow with a single generative-model call
+
+  - lab: 2
+    slug: robot-action-gate
+    title: Robot Action Gatekeeper (Simulator)
+    phase: 2
+    depends: [1]
+    core:
+      - Create a small deterministic robot simulator with structured state and legal actions
+      - Use Nimble to rank allowed actions, then enforce safety rules in ordinary code
+      - Fall back safely when the action is invalid, blocked, or uncertain
+    stretch:
+      - Compare text-state decisions with an image-capable decision model
+
+  - lab: 3
+    slug: decision-model-bakeoff
+    title: Decision Model Bake-off
+    phase: 3
+    depends: [0]
+    core:
+      - Evaluate Nimble and at least one other Jev-compatible model on the same labeled tasks
+      - Measure decision quality, probability calibration, review coverage, latency, and memory
+      - Validate returned probabilities against held-out labels; do not treat choice confidence as probability of correctness
+      - Record hardware and model versions for reproducible comparisons
+    stretch:
+      - Compare multimodal models on public or synthetic image and audio tasks

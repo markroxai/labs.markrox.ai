@@ -19,6 +19,7 @@ Code is MIT licensed. Written content in `docs/` and lab write-ups is CC BY 4.0.
 | Series | Status | Plan |
 |---|---|---|
 | AI Eval Labs | Active | [series/ai-eval/plan.md](series/ai-eval/plan.md) |
+| System One | Planned | [series/system-one/plan.md](series/system-one/plan.md) |
 
 ## Layout
 
@@ -31,6 +32,10 @@ series/
     plan.md                  # generated weekly plan for this series
     harness/                 # shared system under test for this series
     00-setup/ … 15-…/        # one folder per lab: code, tests, README, demo/
+  system-one/
+    series.yaml              # source of truth: System One lab definitions
+    plan.md                  # generated plan for decision-model labs
+    00-etl/ … 03-…/          # ETL, orchestration, simulation, and evaluation labs
 docs/                        # generated site pages for labs.markrox.ai
 comms/                       # Slack + write-up templates
 scripts/bootstrap.py         # generates folders, plans, site pages, issues
